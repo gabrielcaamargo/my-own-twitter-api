@@ -8,6 +8,8 @@ The goal is depth in the parts of backend engineering that only show up under lo
 
 The code in this repository is written by hand. No AI tools generate, complete or refactor code here. The point of the project is to learn, and that only works if I do the work.
 
+The only exception is documentation. AI generates docs such as this README, never code.
+
 ## Approach
 
 Every phase follows the same loop: build the naive version, break it with load, fix it, write down the numbers.
