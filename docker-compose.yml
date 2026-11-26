@@ -1,0 +1,16 @@
+services:
+  mot-db:
+    image: postgres:17-alpine
+    container_name: mot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: mot
+    ports:
+      - '5432:5432'
+    volumes:
+      - mot-db-data:/var/lib/postgresql/data
+
+volumes:
+  mot-db-data:
