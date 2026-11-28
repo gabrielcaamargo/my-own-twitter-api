@@ -7,8 +7,11 @@ export const users = pgTable('users', {
 	userName: varchar('user_name').notNull().unique(),
 	password: varchar().notNull(),
 	email: varchar().notNull().unique(),
-	createdAt: timestamp('created_at').defaultNow(),
+	createdAt: timestamp('created_at').defaultNow().notNull(),
 	updatedAt: timestamp('updated_at')
 		.defaultNow()
-		.$onUpdate(() => new Date()),
+		.$onUpdate(() => new Date())
+		.notNull(),
 });
+
+export type UserDrizzle = typeof users.$inferInsert;

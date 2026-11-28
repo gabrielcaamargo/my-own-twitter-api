@@ -1,0 +1,47 @@
+{
+	"type": "diff",
+	"version": "10",
+	"dialect": "postgres",
+	"id": "931dbca5-1108-412f-b62f-8670a9cc2da2",
+	"prevIds": ["50ceda69-8ec9-460e-97b2-f858f00da3b9"],
+	"footprints": [
+		{
+			"statementType": "alter_column",
+			"statementTarget": ["column", "public", "users", "created_at"],
+			"writes": ["s|colprop|public.users.created_at.notNull"],
+			"reads": [
+				"n|tbl|public.users",
+				"n|sch|public",
+				"n|col|public.users.created_at"
+			],
+			"sqlHash": "4ee8f7f41da8be4b"
+		},
+		{
+			"statementType": "alter_column",
+			"statementTarget": ["column", "public", "users", "updated_at"],
+			"writes": ["s|colprop|public.users.updated_at.notNull"],
+			"reads": [
+				"n|tbl|public.users",
+				"n|sch|public",
+				"n|col|public.users.updated_at"
+			],
+			"sqlHash": "ad0f5100c8c4e90e"
+		}
+	],
+	"deltas": [
+		{
+			"op": "alter",
+			"key": "columns\u0000[\"public\",\"users\",\"created_at\"]",
+			"set": {
+				"notNull": true
+			}
+		},
+		{
+			"op": "alter",
+			"key": "columns\u0000[\"public\",\"users\",\"updated_at\"]",
+			"set": {
+				"notNull": true
+			}
+		}
+	]
+}

@@ -1,16 +1,24 @@
-import {Global, Module} from '@nestjs/common';
-import {DrizzleModule} from '@nestjs/drizzle';
-import {drizzle} from 'drizzle-orm/node-postgres';
-import {relations} from './schema/relations';
+import {
+	Global,
+	Inject,
+	Module,
+	type OnApplicationShutdown,
+} from '@nestjs/common';
+import {
+	DATABASE_PROVIDER,
+	databaseProvider,
+	type Database,
+} from './database.provider';
 
 @Global()
 @Module({
-	imports: [
-		DrizzleModule.forRoot({
-			drizzle,
-			connection: process.env.DATABASE_URL as string,
-			relations,
-		}),
-	],
+	providers: [databaseProvider],
+	exports: [DATABASE_PROVIDER],
 })
-export class DatabaseModule {}
+export class DatabaseModule implements OnApplicationShutdown {
+	constructor(@Inject(DATABASE_PROVIDER) private readonly db: Database) {}
+
+	async onApplicationShutdown() {
+		await this.db.$client.end();
+	}
+}
