@@ -16,8 +16,14 @@ export class DrizzleUsersRepository extends UsersRepository {
 		return (await this.db.query.users.findFirst({where: {id}})) ?? null;
 	}
 
-	async findByEmail(email: string): Promise<User | null> {
-		return (await this.db.query.users.findFirst({where: {email}})) ?? null;
+	async findByUnique(email: string, userName: string): Promise<User | null> {
+		const user = await this.db.query.users.findFirst({
+			where: {
+				OR: [{email}, {userName}],
+			},
+		});
+
+		return user ?? null;
 	}
 
 	async create(data: CreateUserData): Promise<User> {

@@ -1,5 +1,5 @@
 import {UserDrizzle} from 'src/database/schema/users.schema';
-import {User} from './user.types';
+import {PublicUser, User} from './user.types';
 
 function fromDrizzleToUser(drizzleUser: UserDrizzle): User {
 	return {
@@ -14,6 +14,19 @@ function fromDrizzleToUser(drizzleUser: UserDrizzle): User {
 	};
 }
 
+function toPublicUser(user: User): PublicUser {
+	return {
+		id: user.id || '',
+		email: user.email,
+		firstName: user.firstName,
+		lastName: user.lastName,
+		userName: user.userName,
+		createdAt: user.createdAt || new Date(),
+		updatedAt: user.updatedAt || new Date(),
+	};
+}
+
 export const userAdapter = {
 	fromDrizzleToUser,
+	toPublicUser,
 };

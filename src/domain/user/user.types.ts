@@ -15,3 +15,5 @@ export type CreateUserData = Pick<
 >;
 
 export type UpdateUserData = Partial<CreateUserData>;
+
+export type PublicUser = Omit<User, 'password'>;
