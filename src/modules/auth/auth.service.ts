@@ -10,26 +10,22 @@ export class AuthService {
 	constructor(private readonly usersRepository: UsersRepository) {}
 
 	async signup(user: CreateUserData) {
-		try {
-			const userExists = await this.usersRepository.findByUnique(
-				user.email,
-				user.userName,
-			);
+		const userExists = await this.usersRepository.findByUnique(
+			user.email,
+			user.userName,
+		);
 
-			if (userExists) {
-				throw new ConflictException();
-			}
-
-			const encryptedPassword = await hash(user.password, HASH_SALT);
-
-			const newUser = await this.usersRepository.create({
-				...user,
-				password: encryptedPassword,
-			});
-
-			return userAdapter.toPublicUser(newUser);
-		} catch (error) {
-			console.log(error);
+		if (userExists) {
+			throw new ConflictException();
 		}
+
+		const encryptedPassword = await hash(user.password, HASH_SALT);
+
+		const newUser = await this.usersRepository.create({
+			...user,
+			password: encryptedPassword,
+		});
+
+		return userAdapter.toPublicUser(newUser);
 	}
 }

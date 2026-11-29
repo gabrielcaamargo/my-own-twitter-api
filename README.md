@@ -10,9 +10,9 @@ The goal is depth in the parts of backend engineering that only show up under lo
 
 ## No AI
 
-The code in this repository is written by hand. No AI tools generate, complete or refactor code here. The point of the project is to learn, and that only works if I do the work.
+The application code in this repository is written by hand. No AI tools generate, complete or refactor it. The point of the project is to learn, and that only works if I do the work.
 
-The only exception is documentation. AI generates docs such as this README, never code.
+The exceptions are documentation and tests. AI writes docs such as this README, and the test suites with their setup. When a test exposes a bug, AI may fix it only when I explicitly ask for that specific fix — the first was the signup error handling that swallowed `409 Conflict`.
 
 ## Approach
 
@@ -50,6 +50,33 @@ yarn start:dev
 ## Tests
 
 ```bash
-yarn test
-yarn test:e2e
+yarn test       # unit tests, no database needed
+yarn test:cov   # unit tests with coverage report in ./coverage
+yarn test:e2e   # HTTP + repository tests against a real Postgres
 ```
+
+### Unit tests
+
+Live next to the code as `*.spec.ts` under `src/`. Dependencies are mocked, so they run in under a second.
+
+- `domain/user/user.adapter.spec.ts` — mapping rows to users and stripping the password.
+- `modules/auth/dto/create-user.dto.spec.ts` — every validation rule on the signup body.
+- `modules/auth/auth.service.spec.ts` — signup flow with a mocked `UsersRepository`: uniqueness check, bcrypt hashing, public response.
+- `modules/auth/auth.controller.spec.ts` — the controller delegates to the service.
+
+### E2E tests
+
+Live in `test/` as `*.e2e-spec.ts` and need the Postgres container running (`docker compose up -d`).
+
+- `auth.e2e-spec.ts` — boots the full `AppModule` with the same `ValidationPipe` as `main.ts` and calls `POST /auth/signup`.
+- `drizzle-users.repository.e2e-spec.ts` — runs `DrizzleUsersRepository` against real tables, including the unique constraints.
+
+They never touch the development database. Before the run, `test/setup/global-setup.ts` creates a separate `<db>_test` database if it does not exist and applies the Drizzle migrations to it; every test then starts from truncated tables. The URL comes from `TEST_DATABASE_URL`, or `DATABASE_URL` with `_test` appended to the database name, and the run refuses to start if the name does not end in `_test`. Files run one at a time because they share that database.
+
+### Pinning known bugs
+
+When a bug is found but not fixed yet, write the test for the correct behaviour with `it.failing`. It passes while the bug exists and fails once the bug is fixed, which is the reminder to change it to a plain `it`.
+
+### Jest and ESM packages
+
+`@nestjs/config` and `drizzle-orm` ship as ES modules only. Node 22 can `require()` them, but Jest's module loader cannot before Node 24.9, so both Jest configs let `ts-jest` compile those two packages to CommonJS (`transformIgnorePatterns`). Imports like `src/...` are resolved through `moduleNameMapper`.

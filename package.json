@@ -80,13 +80,31 @@
 		"rootDir": "src",
 		"testRegex": ".*\\.spec\\.ts$",
 		"transform": {
-			"^.+\\.(t|j)s$": "ts-jest"
+			"^.+\\.ts$": "ts-jest",
+			"^.+\\.js$": [
+				"ts-jest",
+				{
+					"tsconfig": {
+						"allowJs": true,
+						"module": "commonjs",
+						"moduleResolution": "node10"
+					}
+				}
+			]
 		},
 		"collectCoverageFrom": [
-			"**/*.(t|j)s"
+			"**/*.(t|j)s",
+			"!**/*.spec.ts",
+			"!main.ts"
 		],
 		"coverageDirectory": "../coverage",
-		"testEnvironment": "node"
+		"testEnvironment": "node",
+		"moduleNameMapper": {
+			"^src/(.*)$": "<rootDir>/$1"
+		},
+		"transformIgnorePatterns": [
+			"/node_modules/(?!(@nestjs/config|drizzle-orm)/)"
+		]
 	},
 	"lint-staged": {
 		"*.ts": [
