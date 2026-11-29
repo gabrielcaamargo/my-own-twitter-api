@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/banner.png" alt="My Own Twitter API banner" width="100%" />
+</p>
+
 # My Own Twitter — API
 
 A Twitter-like backend built as a learning project, not a product.
